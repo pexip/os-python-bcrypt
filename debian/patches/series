@@ -1,2 +1,4 @@
-Revert-Update-getrandom-and-bcrypt.patch
 accept-pyo3-0.27.patch
+getrandom-0.4.patch
+bcrypt-0.19.patch
+bcrypt-pbkdf-0.11.patch

@@ -1,23 +1,23 @@
 From: Colin Watson <cjwatson@debian.org>
 Date: Wed, 3 Dec 2025 15:29:48 +0000
-Subject: Accept pyo3 0.27 and 0.28
+Subject: Accept pyo3 0.27 to 0.29
 
 Forwarded: not-needed
-Last-Update: 2026-03-17
+Last-Update: 2026-10-12
 ---
  src/_bcrypt/Cargo.toml | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/_bcrypt/Cargo.toml b/src/_bcrypt/Cargo.toml
-index 27cbc09..1e99465 100644
+index 5e29663..4c63eb6 100644
 --- a/src/_bcrypt/Cargo.toml
 +++ b/src/_bcrypt/Cargo.toml
 @@ -8,7 +8,7 @@ rust-version = "1.74.0"
  publish = false
-
+ 
  [dependencies]
 -pyo3 = { version = "0.26", features = ["abi3"] }
-+pyo3 = { version = ">=0.26,<0.29", features = ["abi3"] }
- bcrypt = "0.15"
++pyo3 = { version = ">=0.26,<0.30", features = ["abi3"] }
+ bcrypt = "0.17"
  bcrypt-pbkdf = "0.10.0"
  base64 = "0.22.1"

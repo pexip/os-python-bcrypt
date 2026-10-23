@@ -1,0 +1,24 @@
+From: Colin Watson <cjwatson@debian.org>
+Date: Sun, 11 Oct 2026 16:05:04 +0100
+Subject: Accept bcrypt-pbkdf 0.11
+
+Bug-Debian: https://bugs.debian.org/1150530
+Forwarded: not-needed
+Last-Update: 2026-10-11
+---
+ src/_bcrypt/Cargo.toml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/_bcrypt/Cargo.toml b/src/_bcrypt/Cargo.toml
+index b867490..f41d543 100644
+--- a/src/_bcrypt/Cargo.toml
++++ b/src/_bcrypt/Cargo.toml
+@@ -10,7 +10,7 @@ publish = false
+ [dependencies]
+ pyo3 = { version = ">=0.26,<0.30", features = ["abi3"] }
+ bcrypt = ">=0.17,<0.20"
+-bcrypt-pbkdf = "0.10.0"
++bcrypt-pbkdf = ">=0.10,<0.12"
+ base64 = "0.22.1"
+ subtle = "2.6"
+ getrandom = "0.4"
