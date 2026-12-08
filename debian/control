@@ -1,28 +1,37 @@
 Source: python-bcrypt
 Maintainer: Pexip AS <packaging@pexip.com>
 XSBC-Pexip-Original-Maintainer: Debian Python Team <team+python@tracker.debian.org>
-XSBC-Pexip-Original-Uploaders: Simon Fondrie-Teitler <simonft@riseup.net>
+XSBC-Pexip-Original-Uploaders:
+ Simon Fondrie-Teitler <simonft@riseup.net>,
 Section: python
-Priority: optional
-Build-Depends: debhelper-compat (= 13),
-               dh-sequence-builtusing,
-               dh-sequence-python3,
-               pybuild-plugin-pyproject,
-               python3-all,
-               python3-pytest <!nocheck>,
-               python3-setuptools-rust,
-               librust-base64-dev,
-               librust-bcrypt-dev,
-               librust-bcrypt-pbkdf-dev,
-               librust-getrandom-dev,
-               librust-pyo3-dev (>= 0.26),
-               librust-pyo3-dev (<< 0.29),
-               librust-subtle-dev,
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-builtusing,
+ dh-sequence-python3,
+ cargo:native,
+ librust-base64-0.22+default-dev (>= 0.22.1),
+ librust-bcrypt+default-dev (<< 0.20),
+ librust-bcrypt+default-dev (>= 0.17),
+ librust-bcrypt-pbkdf+default-dev (<< 0.12),
+ librust-bcrypt-pbkdf+default-dev (>= 0.10),
+ librust-getrandom-0.4+default-dev,
+ librust-pyo3+abi3-dev (<< 0.30),
+ librust-pyo3+abi3-dev (>= 0.26),
+ librust-pyo3+default-dev (<< 0.30),
+ librust-pyo3+default-dev (>= 0.26),
+ librust-pyo3+extension-module-dev (<< 0.30),
+ librust-pyo3+extension-module-dev (>= 0.26),
+ librust-subtle-2+default-dev (>= 2.6),
+ libstd-rust-dev,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-pytest <!nocheck>,
+ python3-setuptools-rust,
+ rustc:native (>= 1.74.0),
 Homepage: https://github.com/pyca/bcrypt
-Standards-Version: 4.7.2
+Standards-Version: 4.7.4
 Vcs-Git: https://salsa.debian.org/python-team/packages/python-bcrypt.git
 Vcs-Browser: https://salsa.debian.org/python-team/packages/python-bcrypt
-Rules-Requires-Root: no
 XS-Pexip-Upstream: http://deb.debian.org/debian/ forky
 
 Package: python3-bcrypt
@@ -33,8 +42,12 @@ Static-Built-Using:
  ${dh-builtusing:librust-bcrypt-pbkdf-dev},
  ${dh-builtusing:librust-getrandom-dev},
  ${dh-builtusing:librust-subtle-dev},
-Depends: ${python3:Depends}, ${misc:Depends}, ${shlibs:Depends}
-#Breaks: python3-passlib (<< 1.9.3-1~)
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ ${shlibs:Depends},
+Breaks:
+ python3-passlib (<< 1.9.3-1~),
 Description: password hashing library for Python 3
  bcrypt is a Python module which provides a password hashing method based on
  the Blowfish password hashing algorithm, as described in

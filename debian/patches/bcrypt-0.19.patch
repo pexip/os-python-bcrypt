@@ -1,0 +1,24 @@
+From: Colin Watson <cjwatson@debian.org>
+Date: Sun, 2 Aug 2026 17:25:13 +0100
+Subject: Accept bcrypt 0.19
+
+Bug-Debian: https://bugs.debian.org/1143364
+Forwarded: not-needed
+Last-Update: 2026-10-12
+---
+ src/_bcrypt/Cargo.toml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/_bcrypt/Cargo.toml b/src/_bcrypt/Cargo.toml
+index 96da3bb..b867490 100644
+--- a/src/_bcrypt/Cargo.toml
++++ b/src/_bcrypt/Cargo.toml
+@@ -9,7 +9,7 @@ publish = false
+ 
+ [dependencies]
+ pyo3 = { version = ">=0.26,<0.30", features = ["abi3"] }
+-bcrypt = "0.17"
++bcrypt = ">=0.17,<0.20"
+ bcrypt-pbkdf = "0.10.0"
+ base64 = "0.22.1"
+ subtle = "2.6"
