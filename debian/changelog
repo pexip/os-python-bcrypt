@@ -1,3 +1,10 @@
+python-bcrypt (5.0.0-9+deb14u0+pexip25u2) pexip-trixie; urgency=medium
+
+  * Remove breaks passlib again (can restore when revert-long-password-valueerror
+    patch dropped).
+
+ -- Huw Jones <huw@pexip.com>  Tue, 08 Dec 2026 22:40:26 +0000
+
 python-bcrypt (5.0.0-9+deb14u0+pexip25u1) pexip-trixie; urgency=medium
 
   * New upstream release
