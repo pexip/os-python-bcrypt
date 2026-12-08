@@ -1,0 +1,12 @@
+Build against trixie's rust-bcrypt
+--- python-bcrypt.orig/src/_bcrypt/Cargo.toml
++++ python-bcrypt/src/_bcrypt/Cargo.toml
+@@ -9,7 +9,7 @@ publish = false
+ 
+ [dependencies]
+ pyo3 = { version = ">=0.26,<0.30", features = ["abi3"] }
+-bcrypt = ">=0.17,<0.20"
++bcrypt = ">=0.15,<0.20"
+ bcrypt-pbkdf = ">=0.10,<0.12"
+ base64 = "0.22.1"
+ subtle = "2.6"

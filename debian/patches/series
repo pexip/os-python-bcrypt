@@ -4,3 +4,5 @@ bcrypt-0.19.patch
 bcrypt-pbkdf-0.11.patch
 pexip-0001-fix-pyproject.patch
 pexip-0002-revert-long-password-valueerror.patch
+pexip-0003-relax-bcrypt.patch
+pexip-0004-relax-getrandom.patch

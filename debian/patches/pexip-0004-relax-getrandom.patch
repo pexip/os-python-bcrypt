@@ -1,0 +1,23 @@
+Build against trixie's rust-getrandom
+--- python-bcrypt.orig/src/_bcrypt/Cargo.toml
++++ python-bcrypt/src/_bcrypt/Cargo.toml
+@@ -14,7 +14,7 @@ publish = false
+ bcrypt-pbkdf = ">=0.10,<0.12"
+ base64 = "0.22.1"
+ subtle = "2.6"
+-getrandom = "0.4"
++getrandom = "0.2"
+ 
+ [features]
+ extension-module = ["pyo3/extension-module"]
+--- python-bcrypt.orig/src/_bcrypt/src/lib.rs
++++ python-bcrypt/src/_bcrypt/src/lib.rs
+@@ -45,7 +45,7 @@ fn gensalt<'p>(
+     }
+ 
+     let mut salt = [0; 16];
+-    getrandom::fill(&mut salt).unwrap();
++    getrandom::getrandom(&mut salt).unwrap();
+ 
+     let encoded_salt = BASE64_ENGINE.encode(salt);
+ 
